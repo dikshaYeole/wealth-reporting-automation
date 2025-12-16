@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Wealth Portfolio Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+
+        h1 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 10px;
+        }
+
+        .summary {
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary p {
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        img {
+            margin-top: 20px;
+            width: 400px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Wealth Portfolio Report</h1>
+
+    <div class="summary">
+        <p><b>Total Invested Amount:</b> ₹{{ total_invested }}</p>
+        <p><b>Current Portfolio Value:</b> ₹{{ current_value }}</p>
+        <p><b>Total Return:</b> ₹{{ total_return }}</p>
+        <p><b>Portfolio Return %:</b> {{ portfolio_return_pct }}%</p>
+    </div>
+
+    <h2>Portfolio Allocation</h2>
+    <img src="{{ allocation_chart }}">
+
+    <h2>Asset-wise Details</h2>
+
+    <table>
+        <tr>
+            {% for col in table.columns %}
+            <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in table.itertuples() %}
+        <tr>
+            {% for value in row[1:] %}
+            <td>{{ value }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="footer">
+        <p>This report is system-generated for illustrative purposes.</p>
+    </div>
+
+</body>
+</html>
